@@ -25,13 +25,15 @@ There is no umbrella library. Import the public library you need directly:
 import 'package:dey_dev_utils/result.dart';
 ```
 
-## Core libraries
+## Supported libraries
 
-The package's supported core includes six libraries:
+Import the supported public library that provides the functionality you need:
 
 | Library | Purpose | Import |
 |---|---|---|
 | **Result** | Represent success and typed failure explicitly with `Ok` and `Err`. | `result.dart` |
+| **Option** | Represent a present non-null value or absence with `Some` and `None`. | `option.dart` |
+| **Option/Result conversions** | Convert or transpose values between `Option` and `Result`. | `option_result.dart` |
 | **Scope helpers** | Transform and observe values, apply conditional operations, and manage synchronous cleanup. | `scope.dart` |
 | **Type-safe comparison** | Express ordering using `Comparison.less`, `Comparison.equal`, and `Comparison.greater`. | `comparison.dart` |
 | **Trampoline** | Evaluate deeply nested synchronous computations iteratively to avoid recursive call-stack growth. | `trampoline.dart` |
@@ -67,6 +69,11 @@ final number = result.unwrapOr(0);
 `Ok` contains the successful value; `Err` contains a typed error and its stack trace. A fallback such as `unwrapOr(0)` is useful when a default makes sense for the application, but choose error-handling behavior according to the operation's requirements.
 
 `Result.guardSync` and `Result.guardAsync` capture exceptions matching the configured error type into `Err`, while allowing unrelated errors to propagate. The `guardExceptionSync` and `guardExceptionAsync` variants are available when you want to capture `Exception` values without catching Dart `Error` values.
+
+`Result.and` can combine results with different success types, while `Result.or`
+can combine results with different error types. The `&` and `|` operators are
+deprecated; prefer these named methods. Use `andThen` or `orElse` when the next
+operation should be computed only after inspecting the current result.
 
 ### Scope helpers
 
@@ -228,7 +235,9 @@ const present = Option<int>.some(42);
 const absent = Option<int>.none();
 ```
 
-`Option` is a supported public API. Import `option_result.dart` when converting or transposing between `Option` and `Result`:
+`Option` is a supported public API. Import `option_result.dart` when converting
+or transposing between `Option` and `Result`. This includes the `Result.toOption()`
+extension, which is no longer available from `result.dart` alone:
 
 ```dart
 import 'package:dey_dev_utils/option.dart';
