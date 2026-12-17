@@ -1,14 +1,18 @@
 ## Unreleased
 
-- Aligns `Result` composition with Rust-style cross-type `and`/`or`, adds
-  `unwrapErr`, `mapOr`, and `mapOrElse`, and names success inspection `inspect`.
-- Makes `expect` and `expectErr` include the unexpected value in their messages.
-- Deprecates & and | operators for result type.
-- Promotes `Option` to a supported public API and documents nullable
-  `Result.toOption()` behavior (`Ok(null)` becomes `None`).
-- Exposes Option/Result conversions through the dedicated
-  `option_result.dart` library so each core library remains independent.
-- Expands Option law properties and transpose stack-trace regression coverage.
+## 1.1.0
+
+- **Migration:** Moves `Result.toOption()` to an extension in
+  `option_result.dart`. Import that library to use `toOption()`; `result.dart`
+  alone no longer exposes the conversion. This conversion belonged to the
+  previously experimental `Option` API.
+- Promotes `Option` to a supported public API and exposes Option/Result
+  conversions through the dedicated `option_result.dart` library.
+- Allows `Result.and` and `Result.or` to combine results with different success
+  and error types, respectively; adds `unwrapErr`, `mapOr`, and `mapOrElse`.
+- Deprecates the `&` and `|` operators in favor of `and` and `or`, and
+  `inspectOk` in favor of `inspect`.
+- Includes unexpected values in `expect` and `expectErr` exception messages.
 
 ## 1.0.1
 
